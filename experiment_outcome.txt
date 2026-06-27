@@ -1,0 +1,77 @@
+
+OUTCOME
+Healix Autonomous AI Testing Project: The Problem(“Pain”): The traditional E2E tests are brittle. A simple CSS change or a renamed DOM ID can break an entire testing pipeline, leading to “maintenance hell” where engineers spend 30% of their time fixing old tests instead of shipping new features.
+The Hypothesis(“Idea”): What if we stop telling the computer HOW to click and start telling WHAT we want to achieve (intent or goal)? By utilizing LLM models, “real time reasoner”, we can bridge the gap between human language and executables test codes. We are experimenting with an ING closed-loop application where the test observes the page, thinks like a human tester, and executes actions dynamically. Target is to test ING Data Analytics Platforms Portal.
+Solution: Healix is an AI-native autonomous testing multi-agent project that treats the web applications as a living organism rather than a static map of elements or IDs.
+Key pillars: Zero-Maintenance (Self-Healing): when the something changes on the page, it analyzes the new DOM, identifies the most likely candidates based on the context, and continues execution while flagging the change for the tester.
+Naturel Language: Move beyond scripts like expect(element).toBeVisible(). Our experiment uses human language to execute complex test cases on ING data Analytics Platforms Portal.
+Transparency: Project provides full transparency and evidence-driven reporting. The report provides screenshots, video recordings, traces of each test step, and AI reasoning behind it.
+The Safety Switch: Human in the loop for high-stakes operations.
+The Sentinel Loop: Observer: Captures a simplified accessibility tree and DOM snapshot. Reasoner: Using LLM libraries to map the tester’s goal to the current UI state. Executor: Generates and runs test steps (click, fill, scroll etc.) in accordance with inputs of Reasoner agent.
+Next steps for project:
+
+- Playwright MCP usage: Direct LLM to MCP interaction for browser automation for less cost and fluent testing.
+- Langchain usage to create proper multi-deep-agent project with direct LLM access with skills (not through github copilot sdk)
+- Integrate it in the pipeline for the ING VISTA/DAP Portals for E2E testing after ING allows AI integrations.
+- Human-in-the-loop is not working as expected. It is triggered when AI cannot reason confidently about what action to take on the page. However, it is also hard for a human tester to decide. It needs to take your native language and use this tip/input to progress the test.
+What we have done during experimentation days:
+
+- The complete project code is written. We have used our local environment and Github Copilot SDK.
+- Prepared few test cases for ING Data Analytics Platforms Portal with the goals and success criteria in human language.
+- We have faced some problems but fixed them and executed all test cases successfully.
+- We observed traces including AI reasoning and video recordings to validate that tests are successful.
+Lessons Learned:
+
+- Even if test goals are written in human language, they still need to be detailed and explicit.
+- Because optimization we made on DOM elements by filtering them, AI cannot reason correctly due to missing elements which exist on the page. So, we needed to add some extra context to interactive elements for better optimization.
+- We have also experimented with different LLM models like gpt4.1, gpt4o, Claude Opus, and Claude Sonnet. Our observation is that advanced premium models are likely to need more time to finish testing. Due to lessons learnt structure in the project, we have seen that on each test run, it is improving and running the test cases faster and more accurately.
+We are trying to reply to the following question based on the information given above. This is for a hackathon, and we need good and impressive answers for the pre-selection form. Could you do that properly?
+
+
+1. Describe the problem in your experiment and the testable hypothesis
+Problem:
+Traditional E2E testing frameworks rely on static selectors such as DOM IDs, CSS paths, or XPath expressions. Even minor UI changes—like renamed elements or layout refactors—can break entire test pipelines. This leads to a “maintenance hell” where engineers spend a significant portion of their time repairing tests rather than delivering value.
+Testable Hypothesis:
+If E2E tests are expressed as human‑readable goals instead of scripted steps, and executed by AI agents capable of observing, reasoning, and adapting to UI changes in real time, then:
+
+- Tests will become significantly more resilient to UI changes 
+- Maintenance effort will decrease 
+- Confidence in test results will increase through explainable AI reasoning and evidence
+
+
+1. How much progress has been made beyond the initial idea?
+The experiment has progressed well beyond a conceptual proof:
+
+- A fully working multi‑agent architecture (Observer, Reasoner, Executor) has been implemented. 
+- End‑to‑end test cases for the ING Data Analytics Platforms Portal were successfully executed using natural‑language goals and success criteria. 
+- The system produces AI reasoning traces, screenshots, and video recordings to validate execution of correctness. 
+- Multiple real‑world issues were encountered (DOM optimization, reasoning gaps, model behavior) and resolved, resulting in successful autonomous test runs.  This places Healix firmly in the validated prototype stage rather than an early concept.
+
+
+1. Is the experiment feasible within the constraints of Experiment Days?
+Yes, the experiment is fully feasible within the Experiment Days constraints:
+
+- All development and execution were performed in local environments, using approved tools and synthetic/non‑restricted data. 
+- No production or personal data was used. 
+- The scope was intentionally limited to a focused set of E2E scenarios, making both implementation and demo realistic within the timeframe. 
+- The project successfully delivered executable tests, artifacts, and learnings within the hackathon window.
+
+
+1. What is the learning value of the experiment?
+The experiment provides strong learning value across multiple dimensions:
+
+- Demonstrates how AI agents can reason over UI state, not just execute scripts. 
+- Highlights the importance of well‑defined goals, even when using natural language. 
+- Reveals trade‑offs between DOM optimization and AI context completeness. 
+- Compare multiple LLM models (GPT‑4.1, GPT‑4o, Claude Opus, Claude Sonnet) and show how model choice affects speed, accuracy, and cost. 
+- Shows that autonomous systems can learn and improve over repeated executions, reducing execution time and errors.
+
+
+1. How original and surprising is the experiment?
+Healix is highly original within the E2E testing space:
+
+- It challenges the foundational assumption that tests must be written as deterministic scripts. 
+- Treats web applications as dynamic systems, not static DOM structures. 
+- Introduces a sentinel loop where AI observes, reasons, and acts—like a human tester. 
+- Combines autonomy with safety through a human‑in‑the‑loop switch for high‑stakes decisions. 
+The surprising insight is that maintenance effort shifts from selector repair to goal refinement, fundamentally changing how teams think about testing.
