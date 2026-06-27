@@ -1,0 +1,62 @@
+{
+  "useCases": [
+    {
+      "id": "uc-001",
+      "name": "DAP Next - Password Mandatory Field Validation",
+      "description": "Test the login functionality of the DAP Next portal using valid credentials.",
+      "goal": "Go to DAP Next portal, and try to login with given credentials. username is 'aa11aa'. Check if password field is mandatory.",
+      "startUrl": "http://localhost:4600/",
+      "successCriteria": [
+        "User is not able to access the DAP Next portal",
+        "User is not able to login successfully.",
+        "Password field is mandatory and shows validation error when left empty."
+      ]
+    },
+    {
+      "id": "uc-002",
+      "name": "DAP Next - Login with Valid Credentials",
+      "description": "Test the login functionality of the DAP Next portal using valid credentials.",
+      "goal": "Go to DAP Next portal, and login with given credentials. username is 'aa11aa' and password is 'test'",
+      "startUrl": "http://localhost:4600/",
+      "successCriteria": [
+        "User is able to access the DAP Next portal",
+        "User is able to login successfully with valid credentials",
+        "User is redirected to the dashboard after successful login"
+      ]
+    },
+    {
+      "id": "uc-003",
+      "name": "DAP Next - Create Team",
+      "description": "Test the team creation on the DAP Next portal.",
+      "goal": "Go to DAP Next portal, and login with given credentials. Username is 'aa11aa' and password is 'test'. Then Go to Teams page at the portal, then create a new team. Fill in the team name as randomly with the length of between 3 and 19 chars. Search team owner as 'Manager' and then click first result from the dropdown list. Then search delegate as 'Viewer' and then click the first result from the dropdown list. Check all fields are filled correctly then submit the form.",
+      "startUrl": "http://localhost:4600/",
+      "successCriteria": [
+        "User is able to search and select team owner from the dropdown list.",
+        "User is able to search and select delegate from the dropdown list.",
+        "User is able to create the team on the DAP Next portal.",
+        "User is redirected to the dashboard after successful team creation.",
+        "User is able to see the newly created team in the team list."
+      ]
+    },
+    {
+      "id": "uc-004",
+      "name": "DAP Next - Create Team - Unique Team Name Validation",
+      "description": "Test the unique team creation on the DAP Next portal.",
+      "goal": "Go to DAP Next portal, and login with given credentials. Username is 'aa11aa' and password is 'test'. Then Go to Teams page at the portal, then check all teams on 'All Teams' tab. Try to create a team by filling in the team name as one of the existing team name. Search team owner as 'Manager' and then click first result from the dropdown list. Then search delegate as 'Viewer' and then click the first result from the dropdown list. Check all fields are filled correctly then submit the form.",
+      "startUrl": "http://localhost:4600/",
+      "successCriteria": [
+        "User is able to search and select team owner from the dropdown list.",
+        "User is able to search and select delegate from the dropdown list.",
+        "User is not able to create the team on the DAP Next portal.",
+        "User is not redirected to the dashboard after failed team creation.",
+        "User should see validation error message indicating that the team name already exists and must be unique."
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-03-23",
+    "description": "E2E test scenarios for Healix autonomous agent - goal-driven approach"
+  }
+}
+
