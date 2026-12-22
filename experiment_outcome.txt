@@ -12,7 +12,6 @@ Next steps for project:
 
 - Playwright MCP usage: Direct LLM to MCP interaction for browser automation for less cost and fluent testing.
 - Langchain usage to create proper multi-deep-agent project with direct LLM access with skills (not through github copilot sdk)
-- Integrate it in the pipeline for the ING VISTA/DAP Portals for E2E testing after ING allows AI integrations.
 - Human-in-the-loop is not working as expected. It is triggered when AI cannot reason confidently about what action to take on the page. However, it is also hard for a human tester to decide. It needs to take your native language and use this tip/input to progress the test.
 What we have done during experimentation days:
 
@@ -43,7 +42,7 @@ If E2E tests are expressed as human‑readable goals instead of scripted steps, 
 The experiment has progressed well beyond a conceptual proof:
 
 - A fully working multi‑agent architecture (Observer, Reasoner, Executor) has been implemented. 
-- End‑to‑end test cases for the ING Data Analytics Platforms Portal were successfully executed using natural‑language goals and success criteria. 
+- End‑to‑end test cases for the Portal were successfully executed using natural‑language goals and success criteria. 
 - The system produces AI reasoning traces, screenshots, and video recordings to validate execution of correctness. 
 - Multiple real‑world issues were encountered (DOM optimization, reasoning gaps, model behavior) and resolved, resulting in successful autonomous test runs.  This places Healix firmly in the validated prototype stage rather than an early concept.
 
